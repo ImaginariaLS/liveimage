@@ -383,7 +383,7 @@ class LiveImage implements LiveImageInterface
     
     public function setImage($image_res)
     {
-        if ((int)@imagesx( $image_res ) > 0) {
+        if ((is_resource($image_res) || $image_res instanceof \GdImage) && (int)@imagesx($image_res) > 0) {
             $this->image = $image_res;
             $this->width = imagesx($image_res);
             $this->height = imagesy($image_res);
@@ -728,7 +728,8 @@ class LiveImage implements LiveImageInterface
 
     public function destroy_all()
     {
-        if (imagedestroy($this->image)) {
+        if ($this->image !== null) {
+            imagedestroy($this->image);
             $this->image = null;
         }
 
