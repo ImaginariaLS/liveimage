@@ -183,6 +183,14 @@ class LiveImage implements LiveImageInterface
             $height = round($this->height / $this->scale);
         }
 
+        $width = (int) $width;
+        $height = (int) $height;
+
+        if ($width < 1 || $height < 1) {
+            $this->set_last_error(1);
+            return false;
+        }
+
         $tmp = ($this->truecolor)
             ? imagecreatetruecolor($width, $height)
             : imagecreate($width, $height);
@@ -247,6 +255,16 @@ class LiveImage implements LiveImageInterface
 
     public function crop($width, $height, $start_width, $start_height)
     {
+        $width = (int) $width;
+        $height = (int) $height;
+        $start_width = (int) $start_width;
+        $start_height = (int) $start_height;
+
+        if ($width < 1 || $height < 1) {
+            $this->set_last_error(1);
+            return false;
+        }
+
         $tmp = ($this->truecolor)
             ? imagecreatetruecolor($width, $height)
             : imagecreate($width, $height);
