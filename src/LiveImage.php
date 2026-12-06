@@ -197,7 +197,7 @@ class LiveImage implements LiveImageInterface
         if ($this->format === 'gif') {
             imagealphablending($this->image, false);
             $ct = @imagecolortransparent($this->image);
-            $color_tran = @imagecolorsforindex($this->image, $ct);
+            $color_tran = ($ct >= 0) ? @imagecolorsforindex($this->image, $ct) : false;
 
             if ($color_tran) {
                 $ct2 = imagecolorexact($tmp, $color_tran['red'], $color_tran['green'], $color_tran['blue']);
@@ -261,7 +261,7 @@ class LiveImage implements LiveImageInterface
         if ($this->format === 'gif') {
             imagealphablending($this->image, false);
             $ct = @imagecolortransparent($this->image);
-            $color_tran = @imagecolorsforindex($this->image, $ct);
+            $color_tran = ($ct >= 0) ? @imagecolorsforindex($this->image, $ct) : false;
 
             if ($color_tran) {
                 $ct2 = imagecolorexact($tmp, $color_tran['red'], $color_tran['green'], $color_tran['blue']);
