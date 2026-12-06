@@ -1,1 +1,1 @@
-Imaginaria::LiveImage, library for working with images
+/Imaginaria::LiveImage, library for working with images
