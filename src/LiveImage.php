@@ -122,7 +122,7 @@ class LiveImage implements LiveImageInterface
     
     public function __construct($file)
     {
-        if (!$file || !($image_properties = getimagesize($file))) {
+        if (!$file || !($image_properties = @getimagesize($file))) {
             $this->set_last_error(3);
             throw new LiveImageException( $this->error_messages[3], 3 );
         }
@@ -638,7 +638,7 @@ class LiveImage implements LiveImageInterface
     {
         $this->clear_error();
 
-        if (!$file || !($size = getimagesize($file))) {
+        if (!$file || !($size = @getimagesize($file))) {
             $this->set_last_error(3);
             return false;
         }
