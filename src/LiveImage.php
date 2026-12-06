@@ -498,7 +498,9 @@ class LiveImage implements LiveImageInterface
         if ($unicode) {
             $text = $this->to_unicode($text);
         }
-        return imagettftext($this->image, $this->font_size, $this->font_angle, $x, $y, $this->color['locate'], $this->font, $text);
+        $color = $this->color['locate'] ?? $this->rgb(0, 0, 0);
+
+        return imagettftext($this->image, $this->font_size, $this->font_angle, (int) $x, (int) $y, $color, $this->font, $text);
     }
 
     public function watermark($text, $position = array(0, 24), $font_color = array(255, 255, 255), $bg_color = array(0, 0, 0), $font_alpha = 0, $bg_alfa = 40)
@@ -510,7 +512,11 @@ class LiveImage implements LiveImageInterface
 
         /// Вычисляем размер надписи
         /// Наносим фон надписи согласно расчетам размера и позиции
-        $box = imagettfbbox($this->font_size, 0, $this->font, $text);
+        $box = @imagettfbbox($this->font_size, 0, $this->font, $text);
+        if (!$box) {
+            $this->set_last_error(2);
+            return false;
+        }
         /// Производим замену отрицательных кодов в позиции
         /// и кодов вида 1/2 - центрирование относительно оси
         if (substr_count($x, '-') == 1) {
